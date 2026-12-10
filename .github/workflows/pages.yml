@@ -1,0 +1,47 @@
+name: Publish portfolio to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the GitHub Pages base URL
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Verify and extract the approved package
+        run: |
+          echo "93bc92dcd98303329740caa15cccf3cfb590845d67b13431ccae49a5cf60afbe  Website_Backup7-GitHub-Pages.zip" | sha256sum -c -
+          unzip -q Website_Backup7-GitHub-Pages.zip -d _release
+      - name: Prepare static site
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: python3 _release/tools/prepare_pages.py "$PAGES_BASE_URL" _release/site _pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
