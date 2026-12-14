@@ -23,8 +23,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Verify and extract the approved package
         run: |
-          echo "93bc92dcd98303329740caa15cccf3cfb590845d67b13431ccae49a5cf60afbe  Website_Backup7-GitHub-Pages.zip" | sha256sum -c -
-          unzip -q Website_Backup7-GitHub-Pages.zip -d _release
+          echo "c0bc984b7876b221ad8eaa5df359edddec03f8bf663571ec14618ff75fffc882  Portfolio_Evidence_QA_Release.zip" | sha256sum -c -
+          unzip -q Portfolio_Evidence_QA_Release.zip -d _release
       - name: Prepare static site
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
