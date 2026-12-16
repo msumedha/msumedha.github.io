@@ -23,8 +23,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Verify and extract the approved package
         run: |
-          echo "c0bc984b7876b221ad8eaa5df359edddec03f8bf663571ec14618ff75fffc882  Portfolio_Evidence_QA_Release.zip" | sha256sum -c -
-          unzip -q Portfolio_Evidence_QA_Release.zip -d _release
+          echo "355998bce36b90775fa7bee5c25c3dd10565ed84ece94cd349aee89d380db47c  Portfolio_GTM_Services_Release.zip" | sha256sum -c -
+          unzip -q Portfolio_GTM_Services_Release.zip -d _release
       - name: Prepare static site
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
