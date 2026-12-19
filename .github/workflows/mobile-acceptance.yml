@@ -1,0 +1,94 @@
+name: Public mobile acceptance
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mobile-acceptance.yml'
+      - 'portfolio-index.html'
+      - 'release-intelligence.html'
+      - 'signal-intelligence.html'
+      - 'gtm-crm-lab.html'
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install free browser test runner
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise public portfolio in mobile Chromium
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          import re
+          base = 'https://msumedha.github.io/'
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for width,height in [(390,844),(360,800),(768,1024)]:
+                  ctx=browser.new_context(viewport={'width':width,'height':height}, is_mobile=True, has_touch=True, device_scale_factor=2, accept_downloads=True)
+                  page=ctx.new_page()
+                  errors=[]
+                  page.on('pageerror', lambda e: errors.append(str(e)))
+                  def layout(name):
+                      m=page.evaluate("({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})")
+                      assert m['scroll'] <= m['width']+2, f'{name}: horizontal page overflow {m}'
+                      print(f'PASS {width}x{height} {name}: no page overflow',flush=True)
+                  page.goto(base,wait_until='domcontentloaded')
+                  expect(page.get_by_role('heading',name='Release Intelligence Engine')).to_be_visible()
+                  layout('homepage')
+                  page.get_by_role('link',name=re.compile('Release Intelligence Engine')).tap()
+                  expect(page.locator('#metrics')).to_contain_text('30')
+                  layout('release gate')
+                  page.get_by_role('button',name='Factuality lab').tap()
+                  expect(page.locator('#labStats')).to_contain_text('39 / 40')
+                  page.locator('#pairTest').tap()
+                  expect(page.locator('#pairResult')).to_contain_text('Recorded result')
+                  page.locator('#hypothesis').fill('New unmeasured claim')
+                  page.locator('#pairTest').tap()
+                  expect(page.locator('#pairResult')).to_contain_text('No recorded result')
+                  layout('factuality lab')
+                  page.get_by_role('button',name='Prompt regression').tap()
+                  expect(page.locator('#regTable')).to_contain_text('Variant')
+                  layout('prompt regression')
+                  page.get_by_role('button',name='Historical campaign').tap()
+                  expect(page.locator('#actualMetrics')).to_contain_text('Historical campaign data is private')
+                  page.get_by_role('link',name='Signal Intelligence',exact=True).tap()
+                  expect(page.locator('#m-accounts')).to_have_text('20')
+                  expect(page.locator('#m-rows')).to_have_text('49')
+                  layout('signal queue')
+                  page.locator('#search').fill('Fireworks')
+                  page.locator('#account-list').get_by_text('Fireworks AI').tap()
+                  expect(page.locator('#account-detail')).to_contain_text('Evidence ledger')
+                  with page.expect_download() as dl:
+                      page.locator('#export-decisions').tap()
+                  assert dl.value.suggested_filename.endswith('.csv')
+                  page.get_by_role('button',name='AI evidence lab').tap()
+                  page.locator('#evidence-text').fill('Our first SOC 2 audit is underway.')
+                  page.locator('#classify').tap()
+                  expect(page.locator('#text-result')).not_to_be_empty()
+                  layout('signal AI lab')
+                  page.get_by_role('button',name='Actual campaign evidence').tap()
+                  expect(page.locator('#history-metrics')).to_contain_text('Historical campaign data is private')
+                  expect(page.locator('#history-model-gate')).to_contain_text('SCORING DISABLED')
+                  page.get_by_role('link',name='CRM Handoff Lab',exact=True).tap()
+                  layout('CRM lab')
+                  for project,ident in [('stack','SIM-001'),('doable','SIM-002')]:
+                      page.locator('#'+project).tap()
+                      expect(page.locator('#sync')).to_be_disabled()
+                      page.locator('#approve').check()
+                      page.locator('#sync').tap()
+                      expect(page.locator('#result')).to_contain_text(ident)
+                      page.locator('#approve').check()
+                      page.locator('#sync').tap()
+                      expect(page.locator('#result')).to_contain_text(ident)
+                  assert not errors,errors
+                  print(f'PASS {width}x{height}: navigation, touch, inputs, benchmark, privacy, export, approval and replay; no JS exceptions',flush=True)
+                  ctx.close()
+              browser.close()
+          PY
