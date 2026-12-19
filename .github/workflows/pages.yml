@@ -2,6 +2,15 @@ name: Publish portfolio to GitHub Pages
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'Portfolio_GTM_Services_Release.zip'
+      - 'portfolio-index.html'
+      - 'release-intelligence.html'
+      - 'signal-intelligence.html'
+      - 'gtm-crm-lab.html'
 
 permissions:
   contents: read
@@ -25,6 +34,10 @@ jobs:
         run: |
           echo "355998bce36b90775fa7bee5c25c3dd10565ed84ece94cd349aee89d380db47c  Portfolio_GTM_Services_Release.zip" | sha256sum -c -
           unzip -q Portfolio_GTM_Services_Release.zip -d _release
+      - name: Apply reviewed portfolio overlays
+        run: |
+          cp portfolio-index.html _release/site/index.html
+          cp release-intelligence.html signal-intelligence.html gtm-crm-lab.html _release/site/
       - name: Prepare static site
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
