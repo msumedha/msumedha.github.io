@@ -77,6 +77,8 @@ jobs:
                   expect(page.locator('#history-metrics')).to_contain_text('Historical campaign data is private')
                   expect(page.locator('#history-model-gate')).to_contain_text('SCORING DISABLED')
                   page.get_by_role('link',name='CRM Handoff Lab',exact=True).tap()
+                  page.wait_for_url('**/gtm-crm-lab.html',wait_until='domcontentloaded')
+                  expect(page.locator('#sync')).to_be_visible()
                   layout('CRM lab')
                   for project,ident in [('stack','SIM-001'),('doable','SIM-002')]:
                       page.locator('#'+project).tap()
