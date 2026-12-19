@@ -21,3 +21,8 @@ Existing workbench, Evidence QA, case studies, Services page, assets and contact
 - The public simulation is not a production CRM and does not host the local NLI model. Recorded result replay is not live inference.
 
 GitHub Actions handles Pages deployments. See the workflow status for the latest publication.
+
+## Mobile browser acceptance
+A separate free GitHub Actions workflow exercised the deployed public URLs in touch-enabled Chromium at 360×800, 390×844 and 768×1024. All three passed navigation, inputs, recorded benchmark replay, refusal of unmeasured edits, history privacy guards, account filtering, CSV export, AI evidence classification and simulated CRM approval/replay for both projects, with no unhandled JavaScript exceptions. Seven checked views per viewport had no horizontal page overflow (21 checks). This is mobile emulation, not physical-device or Safari testing. Runner setup and navigation synchronization were corrected before the passing run.
+
+Successful run: https://github.com/msumedha/msumedha.github.io/actions/runs/50523749652
