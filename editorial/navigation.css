@@ -25,6 +25,8 @@ body :is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid
  #folio>div{padding:10px 0}
 }
 @media(max-width:740px){
+ #lab .panel label:has(>select#case){display:block;min-width:0}
+ #lab select#case{display:block;width:100%;min-width:0}
  body main :is(button,select,input:not([type=checkbox],[type=radio],[type=hidden])){min-height:42px}
  body main :is(input,select,textarea){font-size:16px}
 }
