@@ -58,6 +58,8 @@ for path in root.rglob('*.html'):
         html = html.replace('The sprint aligned SPF','We paused outreach to investigate the increase in bounces. The sprint aligned SPF').replace('The handoff included','We removed 2,580 invalid or high-risk contacts and ran a controlled test before increasing volume. The handoff included')
     if 'name="description"' not in html:
         html = html.replace('</head>',f'<meta name="description" content="{descriptions[path.stem]}">\n</head>')
+    if 'name="twitter:card"' not in html:
+        html = html.replace("</head>", '<meta name="twitter:card" content="summary_large_image">\n</head>')
     desc = re.search('name="description" content="([^"]+)',html)[1]
     for key in ('og:description','twitter:description','twitter:title','og:title'):
         if f'"{key}"' not in html:
