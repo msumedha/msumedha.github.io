@@ -8,6 +8,7 @@ on:
       - '.github/workflows/pages.yml'
       - 'Portfolio_GTM_Services_Release.zip'
       - 'portfolio-index.html'
+      - 'editorial/**'
       - 'release-intelligence.html'
       - 'signal-intelligence.html'
       - 'gtm-crm-lab.html'
@@ -38,6 +39,7 @@ jobs:
         run: |
           cp portfolio-index.html _release/site/index.html
           cp release-intelligence.html signal-intelligence.html gtm-crm-lab.html _release/site/
+          python3 editorial/apply.py _release/site
       - name: Prepare static site
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
