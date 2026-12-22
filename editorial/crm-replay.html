@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111426">
+  <title>The second CRM request matters · Sumedha Mahalle</title>
+  <meta name="description" content="A practical test for duplicate records after a timeout.">
+  <meta property="og:site_name" content="Sumedha Mahalle">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The second CRM request matters · Sumedha Mahalle">
+  <meta property="og:description" content="A practical test for duplicate records after a timeout.">
+  <meta property="og:image" content="assets/social.png">
+  <meta property="og:image:alt" content="Sumedha Mahalle · B2B SaaS Outbound and GTM Engineering">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The second CRM request matters · Sumedha Mahalle">
+  <meta name="twitter:description" content="A practical test for duplicate records after a timeout.">
+  <meta name="twitter:image" content="assets/social.png">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preload" href="assets/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/editorial.css">
+</head><body >
+<a class="skip" href="#main">Skip to content</a>
+<!-- navigation -->
+<main class="essay wrap" id="main"><a class="link" href="index.html#insights">← Field notes</a>
+<h1>The second CRM request matters</h1><small>By Sumedha Mahalle</small>
+<p>Imagine a successful handoff followed by a lost confirmation. The rep sees a timeout and tries again. A simple success message on the second attempt could conceal a duplicate.</p>
+<p>In the CRM lab, repeat the request with the same ID and compare the receipts. In a sandbox, go one step further and read the stored record back. That checks the state the next rep will actually see.</p>
+<h2>Try this</h2><p>Approve the same fixture twice and look for one creation followed by a replay with the same record ID. Switch fixtures to check that a genuinely different request gets its own ID. Both checks matter.</p><a class="btn" href="gtm-crm-lab.html">Try the handoff ↗</a></main></body></html>
