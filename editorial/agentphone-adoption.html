@@ -3,157 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111426">
-<title>Developer Adoption Lab · Sumedha Mahalle</title>
-<meta name="description" content="Independent AgentPhone developer growth experiment: signed synthetic webhook replay, activation funnel measurement and search visibility research.">
+<title>Developer Adoption &amp; Growth Engineering Lab · Sumedha Mahalle</title>
+<meta name="description" content="The developer adoption and growth engineering project has moved to a new address.">
+<meta name="robots" content="noindex, follow">
 <meta property="og:image" content="assets/social.png">
 <meta name="twitter:image" content="assets/social.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.png" type="image/png">
+<meta http-equiv="refresh" content="0;url=developer-adoption.html">
 <link rel="stylesheet" href="assets/editorial.css">
-<style>
-.ap-hero{padding:clamp(50px,7vw,104px) 0}.ap-hero h1{max-width:900px;font-size:clamp(48px,7vw,88px)}.ap-hero p{max-width:75ch}
-.ap-lead{max-width:780px}.ap-section{border-top:1px solid var(--hair)}
-.ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
-.ap-panel{min-width:0;background:white;border:1px solid var(--hair);border-radius:5px;padding:clamp(18px,3vw,34px)}
-.ap-panel.dark{background:var(--navy);border-color:var(--navy)}
-.ap-panel h3{font-size:clamp(29px,3vw,42px)}.ap-panel p{font-size:16px;margin:12px 0 20px}
-.ap-counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:26px 0}
-.ap-counters strong{font-size:clamp(41px,5vw,60px);line-height:1}.ap-counters div{font-size:14px;min-width:0;border-top:1px solid var(--hair);padding-top:12px}
-.ap-controls{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
-.ap-controls button,.ap-form button{font:600 15px var(--text);background:var(--paper);border:1px solid #9294a9;color:var(--ink);padding:12px 14px;border-radius:4px;cursor:pointer}
-.ap-controls button.primary,.ap-form button.primary{background:var(--navy);color:white;border-color:var(--navy)}
-.ap-controls button:hover,.ap-form button:hover{background:#e3e0fa;color:#15182a}
-button:disabled{opacity:.55;cursor:wait}.ap-code{font:13px/1.6 ui-monospace,monospace;background:#eeedf4;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:3px}
-.ap-log{border-top:1px solid var(--hair);padding-top:16px;color:#e2dfff;min-height:64px;font-size:16px;overflow-wrap:anywhere}
-.ap-note{font-size:14px!important;color:var(--muted);max-width:90ch}
-.ap-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:32px 0}
-.ap-flow div{background:#e9e7f9;padding:20px;min-width:0;border-top:3px solid #5345a0}.ap-flow b{display:block;font-size:17px}.ap-flow span{font-size:14px;color:#53596e}
-.ap-form{margin-top:28px}.ap-input-row{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair);font-size:15px}
-.ap-input-row label{min-width:0;overflow-wrap:anywhere}.ap-input-row input{width:100%;min-width:0;font:inherit;border:1px solid #aaaabd;border-radius:3px;background:white;padding:9px;color:var(--ink)}
-.ap-results{display:grid;gap:12px;margin-top:24px}.ap-result{border-top:1px solid var(--hair);padding-top:13px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:12px;align-items:center;font-size:14px}
-.ap-result b{font-weight:700;overflow-wrap:anywhere}.ap-result.header{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.ap-bar{height:7px;background:#dedde7;margin-top:7px}.ap-bar i{height:100%;display:block;background:#65667d}.ap-bar.revised i{background:#5345a0}
-.ap-error{color:#8f263c;font-weight:600}.ap-list{padding-left:20px;color:var(--muted)}.ap-list li{margin:10px 0}.ap-links a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
-.ap-status{font-weight:600;margin-top:12px;min-height:1.6em}.ap-quiet{color:var(--soft)}
-.ap-scope{border-left:3px solid #5345a0;padding-left:16px}
-@media(max-width:740px){.ap-grid{grid-template-columns:1fr;gap:18px}.ap-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-counters{gap:10px}.ap-result{grid-template-columns:1fr 1fr 1fr;gap:8px}.ap-result b:first-child{grid-column:1/-1}.ap-result.header b:first-child{display:none}.ap-result.header{font-size:11px}.ap-panel{padding:18px}.ap-input-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px}.ap-flow div{padding:12px}}
-@media(max-width:360px){.ap-counters strong{font-size:29px}.ap-counters div{font-size:12px}.ap-input-row{font-size:13px}}
-</style>
+<script>location.replace("developer-adoption.html"+location.hash);</script>
 </head>
-<body id="home">
-<a class="skip" href="#main">Skip to content</a>
+<body>
 <!-- navigation -->
-<main id="main">
-<div class="dark"><div class="wrap ap-hero">
-<small>Independent proof of work · GTM engineering</small>
-<h1>From discovery to <em>first verified receipt.</em></h1>
-<p>AgentPhone Adoption Lab V2.2 explores how a developer evaluating a phone-enabled AI agent moves from finding relevant documentation to safely verifying an inbound message. It combines a technical onboarding exercise, evidence-led acquisition research, and a measurable activation experiment.</p>
-<div class="actions"><a class="btn fill" href="#demo">Try the browser simulation ↓</a><a href="#research">View research evidence ↗</a></div>
-<p class="ap-note">Independent portfolio project, not affiliated with or endorsed by AgentPhone. Browser demonstration; no live SMS, calls, provider credentials, or customer data.</p>
-</div></div>
-<section class="wrap ap-section" id="problem">
-<small>Problem and implementation</small><h2>Make first value <em>observable.</em></h2>
-<p class="ap-lead">A signup alone does not establish that a developer has integrated a webhook correctly. The proposed journey separates discovery, signup, a signed synthetic receipt, actual activation and verified payment. A receipt is technical evidence, not a carrier test or a customer conversion.</p>
-<div class="ap-flow"><div><b>Discover</b><span>Search intent and useful integration content</span></div><div><b>Connect</b><span>Framework choice and local test fixture</span></div><div><b>Verify</b><span>Signed event, deduplication and receipt</span></div><div><b>Measure</b><span>Consent-aware cohort and downstream outcomes</span></div></div>
-<div class="ap-grid"><div><h3>Private implementation</h3><p>Python / Flask, LangChain Core, SQLite, HMAC-SHA256, JavaScript and Playwright. The local receiver validates a generated test event, commits one logical action and routes a LangChain HumanMessage to a synthetic support inbox. A separate Cloudflare Worker / D1 proof received a provider-generated synthetic event.</p></div><div><h3>Failure modes</h3><p>Replayed delivery, fresh delivery ID for the same message, altered signed body, stale signature, conflicting content, invalid cohort counts and misleading attribution. The local and hosted tests are separate environments.</p></div></div>
-</section>
-<section class="wrap ap-section" id="demo">
-<small>Interactive browser demonstration</small><h2>One event. <em>One logical action.</em></h2>
-<p class="ap-lead">Try signed synthetic delivery and failure scenarios. This simplified browser model uses an ephemeral HMAC key and in-memory receipts. It does not run the private Python service, LangChain, SQLite or any external API.</p>
-<div class="ap-grid">
-<div class="ap-panel"><h3>Local fixture</h3><pre class="ap-code">event: agent.message
-test: true
-channel: sms
-messageId: demo-message-1
-message: Where is my parcel?</pre>
-<div class="ap-controls" id="event-controls">
-<button class="primary" type="button" data-action="deliver">Deliver signed fixture</button>
-<button type="button" data-action="replay">Replay delivery</button>
-<button type="button" data-action="retry">New delivery ID</button>
-<button type="button" data-action="tamper">Alter signed body</button>
-<button type="button" data-action="stale">Stale signature</button>
-<button type="button" data-action="conflict">Conflicting body</button>
-<button type="button" data-action="reset">Reset</button></div>
-<p class="ap-note">Start with Deliver, then try the other scenarios. Reset clears this page’s memory. Nothing is sent or stored outside this page.</p></div>
-<div class="ap-panel dark"><h3>Receipt state</h3>
-<div class="ap-counters"><div><strong id="receipts">0</strong>Receipt IDs</div><div><strong id="messages">0</strong>Logical messages</div><div><strong id="duplicates">0</strong>Duplicates</div></div>
-<div class="ap-counters"><div><strong id="rejected">0</strong>Rejected</div><div><strong id="conflicts">0</strong>Conflicts</div></div>
-<p id="route" class="ap-quiet">Route: not yet committed</p>
-<div id="event-status" class="ap-log" role="status" aria-live="polite">Waiting for a synthetic delivery.</div><p class="ap-note">Browser state is illustrative, not a durable database receipt or production security guarantee.</p></div></div>
-</section>
-<section class="wrap ap-section" id="experiment">
-<small>Growth experimentation</small><h2>Measure the funnel, <em>not the clicks.</em></h2>
-<p class="ap-lead">Proposed comparison: existing onboarding vs a focused integration task with a signed receipt check. Assign eligible unique visitors to one arm, keep attribution and observation windows consistent, and verify downstream activation and billing independently.</p>
-<div class="ap-panel">
-<h3>Editable synthetic cohort</h3><p>Illustrative counts only. Each stage must be a subset of the previous stage; zero eligible visitors means unmeasured, not 0% conversion.</p>
-<form id="funnel" class="ap-form">
-<div class="ap-input-row"><b>Stage</b><b>Existing</b><b>Revised</b></div>
-<div id="funnel-inputs"></div>
-<div class="ap-controls"><button class="primary" type="submit">Calculate example</button><button type="button" id="reset-funnel">Reset example</button></div>
-<div id="funnel-status" class="ap-status" role="status"></div><div id="funnel-results" class="ap-results"></div>
-</form></div>
-<p class="ap-note ap-scope">No actual experiment was run. No activation lift, paid conversion, revenue, CAC, or growth impact is claimed. Before launching, define opt-in, exclusion rules, deduplication keys, cohort sizes, success and guardrail metrics.</p>
-</section>
-<section class="wrap ap-section" id="research">
-<small>Organic acquisition · 23 December 2026</small><h2>Where discovery <em>breaks down.</em></h2>
-<p class="ap-lead">Research combines selected search-tool results, manually observed organic positions and fixed neutral AI-answer prompts. These are sampled observations, not market share, demand, or changes in ranking.</p>
-<div class="ap-grid"><article class="ap-panel"><h3>Search baseline</h3><div class="ap-counters"><div><strong>16</strong>Search intents</div><div><strong>102</strong>Query–URL pairs</div><div><strong>20</strong>Manual observations</div></div><p>8 of 20 recorded observations found an owned result; 12 did not see one within the inspected depth. Remote Bing and local India observations differ in region and depth. This is a partial, mixed-environment baseline, not a standardized 32-observation study.</p></article>
-<article class="ap-panel"><h3>AI-answer baseline</h3><div class="ap-counters"><div><strong>8</strong>Responses</div><div><strong>4/8</strong>Mentions</div><div><strong>2/8</strong>Owned citations</div></div><p>Four Perplexity answers mentioned AgentPhone; two had directly identifiable owned citations. Four ChatGPT answers did not mention it. These are single runs per prompt and platform, not platform-wide rates.</p></article></div>
-<div class="ap-grid"><div><h3>Technical audit</h3><p>Five saved public HTML pages had a title, one H1, description, canonical tag and syntactically valid JSON-LD. Four documentation pages declared .to canonical targets from .ai pages. Remote requests to those targets returned 403; that does not prove an indexing problem.</p></div><div><h3>Proposed improvements</h3><ul class="ap-list"><li>Confirm canonical and sitemap consistency with the owner.</li><li>Link signed testing guidance from onboarding and framework pages.</li><li>Clarify LangChain legacy compatibility and current MCP paths.</li><li>Explain pricing units, testing prerequisites and carrier-readiness boundaries.</li></ul><p class="ap-links">Public references: <a href="https://docs.agentphone.ai/documentation/reference/testing">Testing</a> · <a href="https://agentphone.ai/docs/integrations/langchain">LangChain</a> · <a href="https://docs.agentphone.ai/usage">Usage</a></p></div></div>
-</section>
-<section class="wrap ap-section" id="evidence">
-<small>Technical validation · private lab reports</small><h2>Evidence before <em>claims.</em></h2>
-<div class="ap-grid"><article class="ap-panel"><h3>Local stress test</h3><div class="ap-counters"><div><strong>10k</strong>Synthetic deliveries</div><div><strong>5k</strong>Accepted</div><div><strong>5k</strong>Duplicates</div></div><p>Zero errors; SQLite integrity OK. Local synthetic processing, not carrier throughput or a production SLA.</p></article>
-<article class="ap-panel"><h3>Automated checks</h3><div class="ap-counters"><div><strong>54/54</strong>Core checks</div><div><strong>27/27</strong>SEO/GEO</div><div><strong>40/40</strong>Acquisition</div></div><p>V2.2 validation report records passing suites and six browser widths (320–1920 px). The latter two Node suites were also run on Windows. These results concern the private lab, not this public recreation.</p></article></div>
-<div class="ap-grid"><div><h3>Separate hosted proof</h3><p>Earlier operator-confirmed provider synthetic test persisted a receipt in D1. Nine hosted test scenarios passed, including signature, freshness, duplicate and authorization checks; not rerun for V2.2. No real phone number or SMS delivery was tested.</p></div>
-<div><h3>What I learned</h3><p>A JSON parsing error initially hid a provider-facing HTTP failure. Diagnosis isolated an HTTP 403 browser-integrity check; a descriptive application User-Agent restored the test path without disabling signature validation. On Windows, launcher failures required inspecting component suites separately. Full Windows V2.2 acceptance is not claimed.</p><p class="ap-note">Next: owner-authorized instrumentation, a moderated pilot, repeat matched search observations and real activation evidence.</p></div></div>
-<a class="btn" href="index.html#lab">Back to GTM Lab ↗</a>
-</section>
-</main>
-<div class="dark"><footer class="wrap"><span>© Sumedha Mahalle</span><a href="index.html#home">Portfolio ↗</a><a href="https://www.linkedin.com/in/sumedha-mahalle-2139322a8/">LinkedIn ↗</a></footer></div>
-<script>
-(() => {
-"use strict";
-const $=id=>document.getElementById(id);
-const encoder=new TextEncoder();
-const fixture=JSON.stringify({event:"agent.message",test:true,channel:"sms",data:{messageId:"demo-message-1",message:"Where is my parcel?"}});
-const changed=fixture.replace("Where is my parcel?","Is my parcel delayed?");
-let key=null, receipts=new Map(), prior=null, duplicates=0,rejected=0,conflicts=0;
-const sign=(ts,body)=>crypto.subtle.sign("HMAC",key,encoder.encode(ts+"."+body));
-function display(message){$("receipts").textContent=receipts.size;$("messages").textContent=prior===null?0:1;$("duplicates").textContent=duplicates;$("rejected").textContent=rejected;$("conflicts").textContent=conflicts;$("route").textContent=prior===null?"Route: not yet committed":"Route: support.inbox · simulated HumanMessage";$("event-status").textContent=message;}
-const controls=[...document.querySelectorAll("#event-controls button")];
-async function run(kind){
- if(kind==="reset"){receipts.clear();prior=null;duplicates=rejected=conflicts=0;display("Waiting for a synthetic delivery.");return}
- if(!globalThis.crypto?.subtle){display("WebCrypto is unavailable in this context. Open the page over HTTPS.");return}
- if(!key)key=await crypto.subtle.generateKey({name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
- const now=Math.floor(Date.now()/1000), ts=kind==="stale"?now-360:now;
- const delivery=kind==="retry"?"evt-demo-2":"evt-demo-1";
- let body=kind==="conflict"?changed:fixture;
- const signature=await sign(ts,body);
- if(kind==="tamper")body=body.replace("parcel","parceL");
- if(Math.abs(now-ts)>300||!(await crypto.subtle.verify("HMAC",key,signature,encoder.encode(ts+"."+body)))){rejected++;display("401 · rejected — "+(kind==="stale"?"timestamp outside the five-minute window":"signed body changed"));return}
- if((receipts.has(delivery)&&receipts.get(delivery)!==body)||(prior!==null&&prior!==body)){conflicts++;display("409 · conflict — the receipt or logical message already has different content");return}
- if(receipts.has(delivery)){duplicates++;display("200 · duplicate — no new logical message");return}
- receipts.set(delivery,body);
- if(prior!==null){duplicates++;display("200 · duplicate — new delivery ID, same logical message");return}
- prior=body;display("200 · accepted — simulated route committed");
-}
-controls.forEach(btn=>btn.addEventListener("click",async()=>{controls.forEach(b=>b.disabled=true);try{await run(btn.dataset.action)}catch(e){display("Simulation error. Reset or reload the page.")}finally{controls.forEach(b=>b.disabled=false)}}));
-const stages=["Eligible visitors","Signups","First synthetic receipt","Activated developers","Paying customers"], defaults=[[100,20,12,8,3],[100,25,18,12,4]];
-stages.forEach((stage,i)=>{const row=document.createElement("div");row.className="ap-input-row";const name=document.createElement("label");name.textContent=stage;name.id="stage-"+i;row.append(name);[0,1].forEach(j=>{const inp=document.createElement("input");inp.type="number";inp.min=0;inp.max=10000000;inp.step=1;inp.required=true;inp.id="arm"+j+"-"+i;inp.setAttribute("aria-label",stage+" — "+(j?"revised":"existing"));row.append(inp)});$("funnel-inputs").append(row)});
-function reset(){defaults.forEach((arm,j)=>arm.forEach((v,i)=>$("arm"+j+"-"+i).value=v));calculate()}
-function calculate(){
- const status=$("funnel-status"),out=$("funnel-results");out.replaceChildren();status.classList.remove("ap-error");
- const cohorts=defaults.map((_,j)=>stages.map((_,i)=>$("arm"+j+"-"+i).value));
- if(cohorts.some(a=>a.some((v,i)=>!/^\d+$/.test(v)||Number(v)>10000000||(i>0&&Number(v)>Number(a[i-1]))))){status.textContent="Enter whole non-negative counts; every stage must be a subset of the stage before it.";status.classList.add("ap-error");return}
- const rate=(a,i)=>Number(a[0])===0?null:Number(a[i])/Number(a[0])*100;
- const fmt=n=>n===null?"Unmeasured":n.toFixed(1)+"%";
- status.textContent="Synthetic illustration — not measured outcomes";
- const head=document.createElement("div");head.className="ap-result header";["Stage","Existing","Revised","Change (pp)"].forEach(s=>{const b=document.createElement("b");b.textContent=s;head.append(b)});out.append(head);
- stages.forEach((s,i)=>{const row=document.createElement("div");row.className="ap-result";const title=document.createElement("b");title.textContent=s;row.append(title);const rates=cohorts.map(a=>rate(a,i));rates.forEach((r,j)=>{const cell=document.createElement("div");cell.textContent=cohorts[j][i]+" · "+fmt(r);if(r!==null){const bar=document.createElement("div");bar.className="ap-bar"+(j?" revised":"");const fill=document.createElement("i");fill.style.width=r+"%";bar.append(fill);cell.append(bar)}row.append(cell)});const delta=document.createElement("div");delta.textContent=rates.some(r=>r===null)?"Unmeasured":((rates[1]-rates[0])>0?"+":"")+(rates[1]-rates[0]).toFixed(1);row.append(delta);out.append(row)});
-}
-$("funnel").addEventListener("submit",e=>{e.preventDefault();calculate()});$("funnel").addEventListener("input",()=>{ $("funnel-results").replaceChildren();$("funnel-status").textContent="Values changed. Calculate the example to update results."; $("funnel-status").classList.remove("ap-error"); });$("reset-funnel").addEventListener("click",reset);reset();
-})();
-</script>
-</body></html>
+<main class="wrap essay"><h1>Developer Adoption &amp; Growth Engineering Lab</h1><p>The project has moved to <a class="link" href="developer-adoption.html">its new address.</a></p></main>
+</body>
+</html>
